@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical drawings handbook</title>
+<meta name="claude:search" content="A short, tabbed reference handbook for checking customer cutting drawings: a home page with the per-part routine, a tools page where each tool has a summary and its own how-to guide, a material and thickness cutter lookup with key limits, and a searchable FAQ hub. Clean white layout with a green tab bar, like a team wiki or help centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--soft:light-dark(#4a4f57,#a9bcb1);--line:light-dark(#e3e7ea,#1e3328);--mist:light-dark(#eafaf2,#0d2117);--g:#00a862;--gd:light-dark(#007a47,#3fd18f);--card:light-dark(#fff,#0b1a12);--warn:light-dark(#b25300,#ffad66);--warnbg:light-dark(#fff1e6,#2a1a0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.5vw,44px)}h2{font-size:clamp(22px,3vw,28px);margin-bottom:8px}h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--gd)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--g);color:#fff;padding:26px 0 0}
+header p{opacity:.95;margin:6px 0 18px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:12px 12px 0 0;min-height:44px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+main{padding:28px 0 48px}
+.page{display:none}.page.on{display:block}
+.lead{color:var(--soft);font-size:16.5px}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 26px;padding:0;list-style:none;counter-reset:s}
+.loop li{counter-increment:s;background:var(--mist);border-radius:10px;padding:10px 14px;font-size:15px;flex:1 1 150px}
+.loop li::before{content:counter(s) ". ";font-weight:600;color:var(--gd)}
+.loop li b{display:block}.loop li span{font-size:13.5px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cards a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cards a:hover,.cards a:focus-visible{border-color:var(--g);outline:none}
+.cards b{font-family:"Space Grotesk";font-size:19px;display:block;margin-bottom:4px}
+.cards span{font-size:14.5px;color:var(--soft)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.box ul{margin:4px 0 0;padding-left:20px}
+.tl{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.tl{grid-template-columns:minmax(0,1fr)}}
+.tlist{display:flex;flex-direction:column;gap:6px}
+@media(max-width:760px){.tlist{flex-direction:row;overflow-x:auto;padding-bottom:4px}}
+.tlist button{flex:none;text-align:left;font:15px Inter,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+.tlist button small{display:block;font-size:12.5px;color:var(--soft)}
+.tlist button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.tlist button[aria-pressed=true] small{color:#e6fff2}
+.tlist button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sum{font-size:16.5px;background:var(--mist);border-radius:12px;padding:12px 16px;margin:8px 0 16px}
+.g{border-top:1px solid var(--line);padding:14px 0 6px}
+.g ol{margin:4px 0 0;padding-left:20px;font-size:15px}.g li{margin-bottom:4px}
+.g .tip{font-size:14px;color:var(--soft);margin-top:6px}
+.t{font-size:12.5px;color:var(--gd);font-weight:600;white-space:nowrap}
+pre{white-space:pre-wrap;font:14.5px/1.55 Inter,sans-serif;margin:8px 0 0;background:var(--mist);border-radius:10px;padding:12px}
+.btn{font:600 14px Inter,sans-serif;background:var(--g);color:#fff;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;min-height:40px;margin-top:8px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chase{display:flex;flex-wrap:wrap;margin-top:8px}
+.chase div{flex:1 1 120px;border-top:4px solid var(--g);padding:8px 10px 0 0;font-size:14px}
+.chase div:last-child{border-color:var(--warn)}
+.chase b{display:block;font-family:"Space Grotesk";font-size:16px}
+.look{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+@media(max-width:760px){.look{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+select,input{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:46px;margin-bottom:12px}
+select:focus,input:focus{outline:3px solid var(--g);outline-offset:1px}
+#out{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:140px}
+#out .big{font-family:"Space Grotesk";font-size:36px;color:var(--gd);line-height:1.1}
+#out ul{margin:6px 0 0;padding-left:20px}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.track{position:relative;height:18px;background:light-dark(#f2f4f5,#10241a);border-radius:5px}
+.mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:4px}
+.c3{background:#00a862}.c5{background:#0b8f8a}.c6{background:#2b6cb0}.c10{background:#6b46c1}.c12{background:#b25300}
+.axis{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;font-size:12px;color:var(--soft)}
+.axis div:last-child{display:flex;justify-content:space-between}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.figs div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.figs b{font-family:"Space Grotesk";font-size:26px;color:var(--gd);display:block;line-height:1.1}
+.figs span{font-size:13.5px;color:var(--soft)}
+details.all{margin-top:18px}
+details.all summary{cursor:pointer;font-weight:600;padding:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+.note{font-size:13.5px;color:var(--soft);margin-top:10px}
+#q{font-size:17px;min-height:50px;margin:10px 0 8px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cats button{font:14px Inter,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 13px;cursor:pointer;min-height:40px}
+.cats button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.cats button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#hits{font-size:14px;color:var(--soft);min-height:20px;margin-bottom:6px}
+details.f{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px}
+details.f summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;gap:10px;justify-content:space-between}
+details.f summary::-webkit-details-marker{display:none}
+details.f summary::after{content:"+";color:var(--gd);font-size:20px;line-height:1;flex:none}
+details.f[open] summary::after{content:"–"}
+details.f p{font-size:15px}
+.tag{font:600 12px Inter,sans-serif;border-radius:99px;padding:2px 8px;margin-right:6px;background:var(--mist);color:var(--gd)}
+.tag.ask{background:var(--warnbg);color:var(--warn)}
+.hide{display:none!important}
+footer{color:var(--soft);font-size:13.5px;padding:0 0 32px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Technical drawings handbook</h1>
+<p>Quick answers for checking, fixing and uploading customer drawings.</p>
+<nav class="tabs" aria-label="Pages">
+<a href="#home">Home</a><a href="#tools">Tools &amp; guides</a><a href="#cutters">Cutter lookup</a><a href="#faq">FAQ</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+
+<section class="page" id="p-home">
+<h2>The routine for every part</h2>
+<p class="lead">10–30 drawings a day, mostly from Nexus prepare sheets. No daily cut-off. Most parts take 1–3 minutes.</p>
+<ol class="loop">
+<li><b>Download</b><span>Nexus preparation page</span></li>
+<li><b>Open</b><span>Illustrator, 100%, mm</span></li>
+<li><b>Check</b><span>Paths, size, limits</span></li>
+<li><b>Fix or ask</b><span>Tidy it, or hold + email</span></li>
+<li><b>Export</b><span>DXF 1:1 to Dropbox</span></li>
+<li><b>Upload</b><span>Same row in Nexus</span></li>
+</ol>
+<div class="cards">
+<a href="#tools"><b>Tools &amp; guides</b><span>What each tool is for, and step-by-step guides for the jobs you do in it.</span></a>
+<a href="#cutters"><b>Cutter lookup</b><span>Pick a material and thickness to see how small a slot or gap can go. Key limits too.</span></a>
+<a href="#faq"><b>FAQ</b><span>Search answers to common questions, including "fix it or ask the customer?"</span></a>
+</div>
+<div class="box"><h3>Who to ask</h3><ul>
+<li><b>Drawing questions:</b> James or John Pope, on Slack (or go and ask)</li>
+<li><b>Customer service:</b> the CX team (the CX team lead decides goodwill discounts)</li>
+<li><b>Changes after upload, outsourcing, re-cuts:</b> production</li>
+<li><b>Not sure if it's a problem:</b> ask. At first, email the customer about anything unclear</li>
+</ul></div>
+</section>
+
+<section class="page" id="p-tools">
+<h2>Tools &amp; guides</h2>
+<p class="lead">Pick a tool to see what it's for and how to do each job in it.</p>
+<div class="tl">
+<div class="tlist" id="tlist" role="group" aria-label="Tools"></div>
+<div id="tool"></div>
+</div>
+</section>
+
+<section class="page" id="p-cutters">
+<h2>Cutter lookup</h2>
+<p class="lead">A slot, gap or inside detail can't be narrower than the cutter that cuts it.</p>
+<div class="look">
+<div><label for="mat">Material</label><select id="mat"></select>
+<label for="thk">Thickness (mm)</label><input id="thk" type="number" min="1" max="50" step="1" value="18" inputmode="numeric"></div>
+<div id="out" aria-live="polite"></div>
+</div>
+<div id="bars" style="margin-top:18px"></div>
+<h3 style="margin-top:26px">Key limits</h3>
+<div class="figs">
+<div><b>3mm</b><span>smallest hole</span></div>
+<div><b>50mm</b><span>narrowest part</span></div>
+<div><b>160mm</b><span>narrowest part to band</span></div>
+<div><b>3mm</b><span>inside corner radius</span></div>
+<div><b>±1mm</b><span>tolerance</span></div>
+<div><b>50mm</b><span>banding radius on curves</span></div>
+</div>
+<details class="all"><summary>Full cutter chart, for sense-checking</summary>
+<div class="scroll"><table><thead><tr><th>Cutter</th><th>Materials (thickness, mm)</th></tr></thead><tbody id="chart"></tbody></table></div>
+</details>
+<p class="note">From the cutting strategies set up in Nexus (Dec 2026). Each range runs from the thinnest to the thickest strategy, so the odd thickness in between may not be set up. Also set up: a V-groove cutter for MDF 9–22mm.</p>
+</section>
+
+<section class="page" id="p-faq">
+<h2>FAQ</h2>
+<label for="q" class="hide">Search the FAQ</label>
+<input id="q" type="search" placeholder="Search, e.g. hold, refund, banding, grain, 3mm" autocomplete="off">
+<div class="cats" id="cats" role="group" aria-label="Topics"></div>
+<div id="hits" aria-live="polite"></div>
+<div id="faqList"></div>
+</section>
+
+</main>
+<footer class="wrap">From James's handover notes, December 2026. Something missing or wrong? Tell James.</footer>
+
+<script>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=x=>`<span class="t">${x}</span>`;
+
+const tools=[
+{id:"nexus",n:"Nexus",u:"Prepare sheets, holds, uploads",s:"Where drawings come in and go back out. The preparation page lists every prepare sheet waiting to be checked. It also keeps the drawings used on each order, for re-orders.",g:[
+["Download and upload",["On the preparation page, click the download arrow on a row ","When the file is ready, click the upload arrow on the same row and pick it. Check the file name first ","Fits once rotated: Rotate & accept ","Clearly the wrong file: Reject and upload the right one ","While Nexus parses, start on the next file "],"A small size difference on a big, clean shape is usually people rounding. Query it at first, then judge it yourself."],
+["Put an order on hold, and release it",["Quick Actions > Put on hold, with the reason and the Freshdesk ticket number ","It holds the whole order: single parts can't be held","Once the fixed file is uploaded, release the hold in Quick Actions"],""],
+["Change a file on an existing order",["Open the order page and select the part","Press Unprepare","Fix the file, then export and upload as normal"],"Wrong file already accepted? Same steps. If production has planned it, tell them first."],
+["Re-orders",["The CX team places the re-order","Download the file used last time from the old order","Submit it on the new order"],"A re-cut because of a production problem: production sorts it."],
+["Tight or complex parts",["After changes, or with tight holes: Planning > Nesting, run the optimisation, read the G-code warnings ","Holes cut slightly under (e.g. 3.5–4.3mm with the 3mm tool) are fine: we work to ±1mm","Small, thin acrylic that needs hand programming goes to Manual Programming: add a part note \"Special Program - initials\", an internal CX note, and a \"watchlist[your user ID]\" note "],"Grain matching and features like channels are edge cases: avoid them where you can. Outsourcing (Planning > Outsourcing) only when production asks."]
+]},
+{id:"illustrator",n:"Illustrator",u:"Check and fix drawings",s:"Where every drawing is checked and tidied. Open DXFs at 100% scale in mm.",g:[
+["Check a drawing",["Document Info: path count, open paths, anchor points ","Direct Selection to spot stray, duplicate or open points","Select all, read W and H in the Transform panel: within 1mm of the order is fine ","Material and thickness match the prepare sheet; cut outs clear of the edges; nothing breaks the limits","Show face or grain: check which way round it's drawn"],"Images and sketches always get redrawn by you."],
+["Fix and tidy",["Delete notes, dimensions, borders and title blocks: only cut lines left ","Join lines and close open outlines: select all the lines and press Ctrl+J","Holes and cut outs on the Internal layer, the outline on External, every time ","Slots too thin for the cutter: Offset Path wider, round joins ","Any text: Type > Create Outlines","Cut out slightly too close to an edge: nudge it. Bigger moves go to the customer"],""],
+["Export",["File > Export > AutoCAD DXF","Scale 1:1, 1 unit = 1mm, default AutoCAD version","Save into Dropbox > Laser Files > Design_Downloads, over the same file name ","Don't save the Illustrator working copy"],"Always re-export, even if it looks fine: it cleans the file for Nexus."]
+]},
+{id:"inkscape",n:"Inkscape",u:"When Illustrator won't open it",s:"A free app for DXFs that Illustrator won't open.",g:[
+["Open a stubborn DXF",["Open the DXF in Inkscape","Save it as DXF","Open that file in Illustrator ","Inkscape makes polylines: clean them up in Illustrator before uploading"],"Still won't open? Ask the customer for DXF R12 plus a dimensioned PDF, with a screenshot of how it opens for us."]
+]},
+{id:"freshdesk",n:"Freshdesk",u:"Customer emails",s:"The shared inbox for customer emails about drawings. Tickets assign to you when you reply.",g:[
+["Email a customer about a problem",["Search Freshdesk by the customer's email for an existing ticket, or start a new email ","Attach a PDF of how the file opens for us, problem marked in red ","Write the email with 2–4 options (starter below); reread it before it goes","Set the ticket to Pending; note when the chase is due"],""],
+["Chasing",["chase"],"Once they agree: fix, upload, release the hold, tell them it's \"processed and over to the production team\", set the ticket to Resolved."],
+["Issue email starter",["tpl"],""]
+]},
+{id:"magento",n:"Magento admin",u:"Orders, quotes, refunds",s:"The website's back office: orders, quotes, cancels and refunds.",g:[
+["Before emailing a customer",["Look up the order and check for a quote reference: a quote means there's already an email thread ","You can find an order by the customer's email"],""],
+["Make a quote from a drawing",["Check the drawing as normal","Price: the website's price for the material and size, plus the £60 design fee if it isn't a usable cutting file","Create a Magento admin quote","Send the link from Freshdesk"],"Lead time depends on the material and how busy production is: use your judgement. Parts needing hand programming: we avoid quoting them."],
+["Cancel and refund",["Cancel the order in Magento","Refund it in Magento"],"Customer can't see their quote to pay? Send a payable invoice and payment link instead. It's a known fault, no need to report it."]
+]},
+{id:"dropbox",n:"Dropbox",u:"Where exports go",s:"Every exported DXF goes into Laser Files > Design_Downloads, over the same file name as it came. That's also the backup copy.",g:[]},
+{id:"metabase",n:"Metabase",u:"Your overview",s:"Your overview dashboard: the watchlist (orders with your watchlist note), your holds and the backlog.",g:[]},
+{id:"gemini",n:"Gemini",u:"Polishing emails",s:"Use it to polish the wording of customer emails. Reread every email before it goes.",g:[]},
+{id:"slack",n:"Slack",u:"Asking for help",s:"Message James or John Pope with drawing questions.",g:[]}
+];
+const tpl=`Thank you for your recent order with us. Unfortunately [the problem, in a sentence or two].
+
+I've attached a picture showing [what's wrong / the suggested fix].
+
+Here are the options:
+1. [option, e.g. add tabs you trim off afterwards]
+2. [option, e.g. change the size to fit]
+3. Cancel and refund the order
+
+Please let me know how you would like to proceed.
+
+Technical Drawing Specialist`;
+const chase=`<div class="chase"><div><b>Day 0</b>Hold + email</div><div><b>+2 working days</b>Chase</div><div><b>+2 more</b>Final chase with a date</div><div><b>+2 more</b>Cancel and refund in Magento</div></div>`;
+$('#tlist').innerHTML=tools.map(t=>`<button type="button" data-t="${t.id}" aria-pressed="false">${t.n}<small>${t.u}</small></button>`).join('');
+function showTool(id){
+ const t=tools.find(x=>x.id===id)||tools[0];
+ document.querySelectorAll('#tlist button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t.id));
+ $('#tool').innerHTML=`<h3 style="font-size:24px">${t.n}</h3><div class="sum">${t.s}</div>`+t.g.map(([h,steps,tip])=>{
+  let body=steps[0]==='chase'?chase:steps[0]==='tpl'?`<pre id="tpl">${esc(tpl)}</pre><button class="btn" id="cp" type="button">Copy</button>`:`<ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+  return `<div class="g"><h3>${h}</h3>${body}${tip?`<div class="tip">${tip}</div>`:''}</div>`}).join('');
+ const cp=$('#cp');if(cp)cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tpl);cp.textContent='Copied'}catch(e){cp.textContent='Select the text and copy it'}setTimeout(()=>cp.textContent='Copy',2500)});
+ try{localStorage.setItem('dh-tool',t.id)}catch(e){}
+}
+$('#tlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTool(b.dataset.t)});
+let first='nexus';try{first=localStorage.getItem('dh-tool')||'nexus'}catch(e){}
+showTool(first);
+
+const cut=[[3,"downcut",{Acrylic:[2,3],Polycarbonate:[2,3],Dibond:[3,3],HDPE:[1,10],MDF:[3,12],Plywood:[4,15]}],[3,"upcut",{Acrylic:[4,5],Polycarbonate:[4,5],Dibond:[3,3],HDPE:[4,4],MDF:[3,9],Plywood:[4,9],OSB:[11,11]}],[5,"upcut",{Acrylic:[6,20],Polycarbonate:[6,12],HDPE:[8,8]}],[6,"compression",{MDF:[3,25],Plywood:[6,25],OSB:[11,18],MFC:[18,25]}],[6,"downcut",{Acrylic:[6,30],Polycarbonate:[5,12],HDPE:[10,20]}],[6,"upcut",{Acrylic:[8,20],Polycarbonate:[8,12],MFC:[18,25]}],[10,"upcut",{Acrylic:[25,30],HDPE:[25,50]}],[12,"compression",{MDF:[15,25],Plywood:[9,25],OSB:[15,18],MFC:[18,18]}],[12,"downcut",{MDF:[18,25],MFC:[18,25]}]];
+const mats=[...new Set(cut.flatMap(c=>Object.keys(c[2])))].sort();
+const sel=$('#mat'),thk=$('#thk');
+sel.innerHTML=mats.map(m=>`<option${m==='MDF'?' selected':''}>${m}</option>`).join('');
+$('#chart').innerHTML=cut.map(c=>`<tr><td>${c[0]}mm ${c[1]}</td><td>${Object.entries(c[2]).map(([m,[a,b]])=>`${m} ${a===b?a:a+'–'+b}`).join(', ')}</td></tr>`).join('');
+try{const s=JSON.parse(localStorage.getItem('dh-look')||'{}');if(mats.includes(s.m))sel.value=s.m;if(s.t)thk.value=s.t}catch(e){}
+function look(){
+ const m=sel.value,t=parseFloat(thk.value);
+ try{localStorage.setItem('dh-look',JSON.stringify({m,t:thk.value}))}catch(e){}
+ const rows=cut.filter(c=>c[2][m]);
+ const max=Math.max(30,...rows.map(c=>c[2][m][1]));
+ const mk=t>0&&t<=max?`<div class="mark" style="left:${t/max*100}%"></div>`:'';
+ $('#bars').innerHTML=`<h3>Every cutter for ${esc(m)}</h3>`+rows.map(c=>{const[a,b]=c[2][m];return `<div class="row"><div>${c[0]}mm ${c[1]}</div><div class="track"><div class="bar c${c[0]}" style="left:${a/max*100}%;width:${Math.max((b-a)/max*100,1.2)}%"></div>${mk}</div></div>`}).join('')+`<div class="axis"><div></div><div><span>0mm</span><span>${Math.round(max/2)}mm</span><span>${max}mm</span></div></div><p class="note">The black line is the thickness you entered.</p>`;
+ if(!t){$('#out').innerHTML='<p>Enter a thickness.</p>';return}
+ const hit=rows.filter(c=>t>=c[2][m][0]&&t<=c[2][m][1]);
+ if(!hit.length){const all=rows.flatMap(c=>c[2][m]);$('#out').innerHTML=`<p><b>No cutter set up for ${esc(m)} at ${t}mm.</b></p><p>${esc(m)} runs from ${Math.min(...all)}mm to ${Math.max(...all)}mm. Check the prepare sheet, or ask James.</p>`;return}
+ const small=Math.min(...hit.map(c=>c[0]));
+ $('#out').innerHTML=`<div class="big">${small}mm</div><p>narrowest slot or gap in ${esc(m)} at ${t}mm. Inside corners get at least a ${small/2}mm radius.</p><p style="margin:0"><b>Cutters set up:</b></p><ul>${hit.map(c=>`<li>${c[0]}mm ${c[1]} (${c[2][m][0]}–${c[2][m][1]}mm)</li>`).join('')}</ul>`;
+}
+sel.addEventListener('change',look);thk.addEventListener('input',look);look();
+
+const F="Fix it yourself",A="Ask the customer";
+const faq=[
+["Fix or ask","Lines not joined, unclear nodes or stray lines.","Tidy up in Illustrator: select all the lines and press Ctrl+J to join them.",F],
+["Fix or ask","A cut out is a bit too close to an edge.","Small nudge: fix it yourself. Bigger move: ask the customer. How close is OK depends on material, thickness and cut out size: a round hole in 2mm acrylic can be 1mm from the edge, a 30mm rectangle can't; in 18mm ply keep holes at least 3mm in.",F],
+["Fix or ask","The scale is wrong.","If the labels make it obvious, fix it yourself. Otherwise cut to the DXF as drawn, or ask.",F],
+["Fix or ask","The drawing size doesn't match the order.","Confirm which is right. Within 1mm is fine.",A],
+["Fix or ask","Holes under 3mm.","Offer 3mm, or cut the outline only and they drill.",A],
+["Fix or ask","A part is under 50mm wide.","If 1 or 2 parts block an otherwise fine order, offer tabs. If every part is under the minimum, just say no.",A],
+["Fix or ask","Banding on a part that's too narrow, curved, or inside a cut out.","Explain with a diagram: offer a radius, an adjustment, or loose banding they fit.",A],
+["Fix or ask","Banding drawn partway along an edge.","The bander only does whole edges. Offer what fits the order: separate items banded all round, outer sides banded plus loose banding, or one piece plus loose banding.",A],
+["Fix or ask","Banding drawn but not ordered.","Live orders can't be changed: offer cancel and re-order from a revised quote, or ship unbanded.",A],
+["Fix or ask","Square inside corners or finger joints.","Tell them corners get a 3mm radius and joints may need filing.",A],
+["Fix or ask","Several separate parts drawn in one file.","Can't do it: cancel, ideally sending a quote with the parts separated.",A],
+["Fix or ask","The customer changed one size on a multi-part quote.","Always ask before changing the parts that should match.",A],
+["Fix or ask","Material or thickness on the drawing differs from the order.","Check which is right.",A],
+["Fix or ask","No drawing on the prepare sheet.","Check Freshdesk and Slack, then ask the customer.",A],
+["Fix or ask","The customer wants a change after upload.","Check with production first: it may be too late.",""],
+["Files","What counts as a clean file?","Only the cut lines: no notes, dimensions, borders, title blocks, duplicate or stray lines.",""],
+["Files","Do I always need Internal and External layers?","Yes. Holes and cut outs on Internal, outline on External. Nexus strips layers for now, but they'll be used soon and they help the interpreter.",""],
+["Files","What DXF export settings do I use?","AutoCAD DXF, scale 1:1, 1 unit = 1mm, default version. Always re-export: it cleans the file.",""],
+["Files","The file won't open.","Try Inkscape (see Tools). Still stuck: ask for DXF R12 plus a dimensioned PDF.",""],
+["Files","It's a 3D or perspective export.","You can try to fix it, but it's usually easier to ask for a flat, top-down export.",""],
+["Files","It's an image traced into a DXF and looks rough.","Redraw it if it's easy to see what was meant. Redraw misshapen holes as plain circles.",""],
+["Files","Do I check grain or the show face?","Yes, for materials that have one: check which way round it's drawn and ask if unclear. If the order doesn't say which way the grain runs, production decides.",""],
+["Files","How thin can a slot or detail be?","It depends on material and thickness: use the Cutter lookup.",""],
+["Files","The drawing has text.","Convert it to outlines. Lettering isn't sold any more, so it's rare.",""],
+["Files","How many copies go on the sheet when the quantity is more than one?","One: Nexus uses the order quantity.",""],
+["Orders","How do I put an order on hold?","Nexus Quick Actions > Put on hold, with the reason and the Freshdesk ticket number. Then email the customer.",""],
+["Orders","How does an order come off hold?","Once the fixed file is uploaded, release the hold yourself in Nexus Quick Actions.",""],
+["Orders","Where do I cancel and refund?","Both in Magento.",""],
+["Orders","How long before I cancel a held order?","Chase after 2 working days, final chase with a date 2 days later, cancel 2 days after that. Keep your own notes of when each is due.",""],
+["Orders","One part has a problem. Do I hold just that part?","No: you can't hold separate parts, so hold the whole order.",""],
+["Orders","I uploaded the wrong file and it was accepted.","Unprepare the part on the order page and upload the right one. Tell production first if they've planned it.",""],
+["Orders","Who handles re-orders and re-cuts?","CX places a re-order; you submit last time's file on it. Production sorts re-cuts.",""],
+["Orders","How do I price a quote?","Website price for the material and size, plus the £60 design fee if it isn't a usable cutting file. Magento admin quote, link sent from Freshdesk.",""],
+["Orders","What lead time do I quote?","Depends on the material and how busy production is: use your judgement, and the team can help.",""],
+["Orders","A customer sent a revised DXF for an unpaid quote.","Let the order go through, then use the new file when processing. Swapping files in a Magento quote is unreliable.",""],
+["Orders","The customer can't see their quote to pay.","Send a payable invoice and payment link. Known fault, no need to report it.",""],
+["Orders","Should I add MDF backing boards to a delicate part?","Only if you think it's needed: add them free of charge on the quote, but build their cost into the main item's price.",""],
+["Orders","Do we quote parts that need hand programming?","We avoid them.",""],
+["Orders","Who decides outsourcing?","Production. You only assign it in Planning > Outsourcing when asked.",""],
+["Customers","When do I email rather than fix?","At first, about anything unclear. Over time you'll learn what customers approve almost every time and can just fix that.",""],
+["Customers","How do I sign issue emails?","\"Technical Drawing Specialist\", subject \"Query with your recent order\". Make the style your own.",""],
+["Customers","Can I use Gemini?","Yes, to polish the wording. Reread every email before it goes.",""],
+["Customers","Do I email when a held order is done?","Yes, every time: \"processed and over to the production team\".",""],
+["Customers","Which Freshdesk status?","Pending after emailing, Resolved once processed.",""],
+["Customers","The customer says the cut parts don't match their drawing.","Compare the file sent with the parts. If they match, no free recut without evidence of a cutting error. Any goodwill discount is the CX team lead's call.",""]
+];
+const cats=['All',...new Set(faq.map(f=>f[0]))];let cat='All';
+$('#cats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c==='All'}" data-c="${c}">${c}</button>`).join('');
+$('#faqList').innerHTML=faq.map(([c,q,a,k])=>`<details class="f" data-c="${c}"><summary>${esc(q)}</summary><p>${k?`<span class="tag${k===A?' ask':''}">${k}</span><br>`:''}${esc(a)}</p></details>`).join('');
+const items=[...document.querySelectorAll('details.f')];
+items.forEach(el=>el.dataset.txt=el.textContent.toLowerCase());
+function run(){
+ const q=$('#q').value.trim().toLowerCase();let n=0;
+ items.forEach(el=>{const ok=(!q||q.split(/\s+/).every(w=>el.dataset.txt.includes(w)))&&(cat==='All'||el.dataset.c===cat);el.classList.toggle('hide',!ok);if(ok)n++;el.open=!!q&&ok});
+ $('#hits').textContent=q?(n?`${n} answer${n>1?'s':''}`:'No answers. Try another word, or ask James.'):'';
+}
+$('#q').addEventListener('input',run);
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x===b));run()});
+
+const pages=['home','tools','cutters','faq'];
+function route(){
+ const h=location.hash.slice(1),p=pages.includes(h)?h:'home';
+ pages.forEach(x=>$('#p-'+x).classList.toggle('on',x===p));
+ document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+p?'page':'false'));
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}</script>
+</body>
+</html>
